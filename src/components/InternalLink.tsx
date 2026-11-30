@@ -1,11 +1,14 @@
 import { ReactNode } from 'react'
+import { siteBase } from '../siteBase'
 
-export function navigate(path: string) {
-  window.history.pushState({}, '', path)
-  window.dispatchEvent(new PopStateEvent('popstate'))
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+export function getPageHref(path: string) {
+  if (!path.startsWith('/')) return path
+
+  if (siteBase === '/') return path
+
+  return `${siteBase.replace(/\/$/, '')}${path}`
 }
 
 export default function InternalLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
-  return <a href={href} className={className} onClick={(event) => { if (href.startsWith('/')) { event.preventDefault(); navigate(href) } }}>{children}</a>
+  return <a href={getPageHref(href)} className={className}>{children}</a>
 }

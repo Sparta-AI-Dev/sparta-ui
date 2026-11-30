@@ -7,11 +7,16 @@ import AssessmentPage from './pages/AssessmentPage'
 import BrandPage from './pages/BrandPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import HomePage from './pages/HomePage'
+import { siteBase } from './siteBase'
 
 type Route = 'home' | 'about' | 'brand' | 'assessment-data' | 'assessment-ai' | `case-${string}`
 
 function getRoute(): Route {
-  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  const pathname = window.location.pathname
+  const relativePath = siteBase === '/' || !pathname.startsWith(siteBase)
+    ? pathname
+    : pathname.slice(siteBase.length - 1)
+  const path = relativePath.replace(/\/$/, '') || '/'
   if (path === '/') return 'home'
   if (path === '/about' || path === '/contact') return 'about'
   if (path === '/brand') return 'brand'
