@@ -24,5 +24,5 @@ Any work where the agent is asked to work on a Jira ticket should follow this fl
 3. Use the Jira CLI to interact with Jira. If the user does not have the Jira CLI installed, prompt them to install it. If The agent cannot use the CLI because of sandbox restrictions, provide the user with instructions for how to allow it. If the user is not logged into the Jira CLI, provide them with instructions for logging in. This repo uses the project located here: https://sparta-dev.atlassian.net/jira/software/projects/SPARTA/boards/1
 4. Using the Jira CLI, pull down relevant information from the Jira ticket. Examine the body, comments, any attachments, or any relevant dependencies to understand the task. Set the Jira ticket to "In Progress."
 5. Execute the intent of the Jira ticket following the development loop or best practices defined in this repo.
-6. Commit the work to github using symantic commit messages including the Jira ticket number and open a PR back to the main branch.
+6. Commit the work to github using semantic commit messages including the Jira ticket number and open a PR back to the main branch.
 7. Set the Jira ticket to "In Review" status.
